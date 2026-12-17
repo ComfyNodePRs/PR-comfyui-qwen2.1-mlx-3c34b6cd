@@ -1,5 +1,7 @@
 import numpy as np
 import torch
+from comfy.model_management import throw_exception_if_processing_interrupted
+from comfy.utils import ProgressBar
 from comfy_api.latest import io, ui
 from PIL import Image
 
@@ -16,6 +18,17 @@ def _tensor_to_pil(image_tensor) -> Image.Image:
 def _pil_to_tensor(image: Image.Image):
     array = np.array(image.convert("RGB")).astype(np.float32) / 255.0
     return torch.from_numpy(array).unsqueeze(0)
+
+
+class _ComfyProgress:
+    """mflux in-loop callback: reports each denoising step to ComfyUI and lets Cancel stop the run."""
+
+    def __init__(self, steps: int):
+        self.bar = ProgressBar(steps)
+
+    def call_in_loop(self, t, seed, prompt, latents, config, time_steps):
+        self.bar.update_absolute(t + 1)
+        throw_exception_if_processing_interrupted()
 
 
 @comfy_node(name="Qwen21Generate", description="Qwen-Image 2.1 MLX Generate")
@@ -108,19 +121,24 @@ class Qwen21Generate(io.ComfyNode):
     ) -> io.NodeOutput:
         references = [_tensor_to_pil(images[name]) for name in sorted(images or {})]
 
-        result = pipeline.generate_image(
-            seed=seed,
-            prompt=prompt,
-            negative_prompt=negative_prompt,
-            num_inference_steps=num_inference_steps,
-            width=width or None,
-            height=height or None,
-            guidance=guidance,
-            image_paths=references,
-            output_resolution=output_resolution,
-            strength=strength,
-            scheduler=scheduler,
-        )
+        progress = _ComfyProgress(num_inference_steps)
+        pipeline.callbacks.register(progress)
+        try:
+            result = pipeline.generate_image(
+                seed=seed,
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                num_inference_steps=num_inference_steps,
+                width=width or None,
+                height=height or None,
+                guidance=guidance,
+                image_paths=references,
+                output_resolution=output_resolution,
+                strength=strength,
+                scheduler=scheduler,
+            )
+        finally:
+            pipeline.callbacks.in_loop.remove(progress)
 
         image_tensor = _pil_to_tensor(result.image)
         saved = ui.ImageSaveHelper.save_images(

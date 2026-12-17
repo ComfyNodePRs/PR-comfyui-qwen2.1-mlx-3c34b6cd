@@ -1,256 +1,255 @@
 {
-  "id": "qwen21-mlx-text-to-image",
-  "revision": 0,
-  "last_node_id": 3,
-  "last_link_id": 1,
-  "nodes": [
+ "id": "qwen21-mlx-text-to-image",
+ "revision": 0,
+ "last_node_id": 3,
+ "last_link_id": 1,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Qwen21ModelLoader",
+   "pos": [
+    80,
+    120
+   ],
+   "size": [
+    360,
+    160
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
     {
-      "id": 1,
-      "type": "Qwen21ModelLoader",
-      "pos": [
-        80,
-        120
-      ],
-      "size": [
-        360,
-        160
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model",
-          "name": "model",
-          "type": "STRING",
-          "link": null,
-          "widget": {
-            "name": "model"
-          }
-        },
-        {
-          "localized_name": "quantize",
-          "name": "quantize",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "quantize"
-          }
-        },
-        {
-          "localized_name": "loras",
-          "name": "loras",
-          "type": "STRING",
-          "link": null,
-          "widget": {
-            "name": "loras"
-          },
-          "shape": 7
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "pipeline",
-          "name": "pipeline",
-          "type": "QWEN21_PIPELINE",
-          "slot_index": 0,
-          "links": [
-            1
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Qwen21ModelLoader"
-      },
-      "widgets_values": [
-        "vanch007/Qwen-Image-2.1-Heretic-mlx-4bit",
-        "none",
-        ""
-      ]
+     "localized_name": "model",
+     "name": "model",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
     },
     {
-      "id": 2,
-      "type": "Qwen21Generate",
-      "pos": [
-        500,
-        80
-      ],
-      "size": [
-        420,
-        520
-      ],
-      "flags": {},
-      "order": 1,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "pipeline",
-          "name": "pipeline",
-          "type": "QWEN21_PIPELINE",
-          "link": 1
-        },
-        {
-          "localized_name": "prompt",
-          "name": "prompt",
-          "type": "STRING",
-          "link": null,
-          "widget": {
-            "name": "prompt"
-          }
-        },
-        {
-          "localized_name": "negative_prompt",
-          "name": "negative_prompt",
-          "type": "STRING",
-          "link": null,
-          "widget": {
-            "name": "negative_prompt"
-          },
-          "shape": 7
-        },
-        {
-          "localized_name": "width",
-          "name": "width",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "width"
-          }
-        },
-        {
-          "localized_name": "height",
-          "name": "height",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "height"
-          }
-        },
-        {
-          "localized_name": "output_resolution",
-          "name": "output_resolution",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "output_resolution"
-          }
-        },
-        {
-          "localized_name": "num_inference_steps",
-          "name": "num_inference_steps",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "num_inference_steps"
-          }
-        },
-        {
-          "localized_name": "seed",
-          "name": "seed",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "seed"
-          }
-        },
-        {
-          "localized_name": "guidance",
-          "name": "guidance",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "guidance"
-          }
-        },
-        {
-          "localized_name": "scheduler",
-          "name": "scheduler",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "scheduler"
-          }
-        },
-        {
-          "localized_name": "strength",
-          "name": "strength",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "strength"
-          }
-        },
-        {
-          "localized_name": "filename_prefix",
-          "name": "filename_prefix",
-          "type": "STRING",
-          "link": null,
-          "widget": {
-            "name": "filename_prefix"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "slot_index": 0,
-          "links": []
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "Qwen21Generate"
-      },
-      "widgets_values": [
-        "A red ceramic teapot on a wooden table, soft window light",
-        "",
-        0,
-        0,
-        1024,
-        40,
-        0,
-        "fixed",
-        1.0,
-        "linear",
-        1.0,
-        "qwen21_mlx/image"
-      ]
+     "localized_name": "quantize",
+     "name": "quantize",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quantize"
+     }
     },
     {
-      "id": 3,
-      "type": "Note",
-      "pos": [
-        80,
-        330
-      ],
-      "size": [
-        360,
-        200
-      ],
-      "flags": {},
-      "order": 2,
-      "mode": 0,
-      "inputs": [],
-      "outputs": [],
-      "properties": {},
-      "widgets_values": [
-        "Qwen-Image 2.1 MLX (Apple Silicon, needs mflux >= 0.24).\n\nText-to-image as wired. To edit, connect up to 10 IMAGE nodes to the image0, image1... inputs on Qwen21Generate.\n\nwidth/height 0 = derive from output_resolution. guidance > 1 enables CFG with negative_prompt. The node saves its own output, so no Save/Preview node is needed."
-      ]
+     "localized_name": "loras",
+     "name": "loras",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "loras"
+     },
+     "shape": 7
     }
-  ],
-  "links": [
-    [
-      1,
-      1,
-      0,
-      2,
-      0,
-      "QWEN21_PIPELINE"
-    ]
-  ],
-  "groups": [],
-  "config": {},
-  "extra": {},
-  "version": 0.4
+   ],
+   "outputs": [
+    {
+     "localized_name": "pipeline",
+     "name": "pipeline",
+     "type": "QWEN21_PIPELINE",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Qwen21ModelLoader"
+   },
+   "widgets_values": [
+    "vanch007/Qwen-Image-2.1-Heretic-mlx-4bit",
+    "none",
+    ""
+   ]
+  },
+  {
+   "id": 2,
+   "type": "Qwen21Generate",
+   "pos": [
+    500,
+    80
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pipeline",
+     "name": "pipeline",
+     "type": "QWEN21_PIPELINE",
+     "link": 1
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prompt"
+     }
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "output_resolution",
+     "name": "output_resolution",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "output_resolution"
+     }
+    },
+    {
+     "localized_name": "num_inference_steps",
+     "name": "num_inference_steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "num_inference_steps"
+     }
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "guidance",
+     "name": "guidance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "guidance"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Qwen21Generate"
+   },
+   "widgets_values": [
+    "A red ceramic teapot on a wooden table, soft window light",
+    0,
+    0,
+    1024,
+    40,
+    0,
+    "fixed",
+    1.0,
+    "linear",
+    1.0,
+    "qwen21_mlx/image"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "Note",
+   "pos": [
+    80,
+    330
+   ],
+   "size": [
+    360,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Qwen-Image 2.1 MLX (Apple Silicon, needs mflux >= 0.24).\n\nText-to-image as wired. To edit, connect up to 10 IMAGE nodes to the image0, image1... inputs on Qwen21Generate.\n\nwidth/height 0 = derive from output_resolution. guidance > 1 enables CFG with negative_prompt. The node saves its own output, so no Save/Preview node is needed."
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "QWEN21_PIPELINE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
 }
