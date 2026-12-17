@@ -1,0 +1,306 @@
+{
+ "id": "qwen21-mlx-edit",
+ "revision": 0,
+ "last_node_id": 4,
+ "last_link_id": 2,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Qwen21ModelLoader",
+   "pos": [
+    80,
+    120
+   ],
+   "size": [
+    360,
+    160
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "model"
+     }
+    },
+    {
+     "localized_name": "quantize",
+     "name": "quantize",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "quantize"
+     }
+    },
+    {
+     "localized_name": "loras",
+     "name": "loras",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "loras"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "pipeline",
+     "name": "pipeline",
+     "type": "QWEN21_PIPELINE",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Qwen21ModelLoader"
+   },
+   "widgets_values": [
+    "vanch007/Qwen-Image-2.1-Heretic-mlx-4bit",
+    "none",
+    ""
+   ]
+  },
+  {
+   "id": 2,
+   "type": "Qwen21Generate",
+   "pos": [
+    500,
+    80
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "pipeline",
+     "name": "pipeline",
+     "type": "QWEN21_PIPELINE",
+     "link": 1
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "prompt"
+     }
+    },
+    {
+     "localized_name": "negative_prompt",
+     "name": "negative_prompt",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "negative_prompt"
+     },
+     "shape": 7
+    },
+    {
+     "name": "images.image0",
+     "type": "IMAGE",
+     "link": 2
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "width"
+     }
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "height"
+     }
+    },
+    {
+     "localized_name": "output_resolution",
+     "name": "output_resolution",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "output_resolution"
+     }
+    },
+    {
+     "localized_name": "num_inference_steps",
+     "name": "num_inference_steps",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "num_inference_steps"
+     }
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "localized_name": "guidance",
+     "name": "guidance",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "guidance"
+     }
+    },
+    {
+     "localized_name": "scheduler",
+     "name": "scheduler",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "scheduler"
+     }
+    },
+    {
+     "localized_name": "strength",
+     "name": "strength",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "strength"
+     }
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Qwen21Generate"
+   },
+   "widgets_values": [
+    "Produce a high-resolution RGB normal map from the original full figure. Sculpt the original linework into thick positive bas-relief with the exceptionally clear relief of a metal printing die. Increase the height of the smallest ornament much more than that of the large forms. Where present, first resolve the little letters following an inscribed band or the small crests following a panel edge. Give the actual individual glyph silhouettes, at their present size and spacing, the weight of cast metal type standing proud of a smooth recessed band. Then give the existing fine scrollwork, narrow ribs and pointed leaf shapes the height and rounded cross-section of sewn bullion wire. Each thin curl must turn through several clear surface orientations. Carry each original stroke and its small branches all the way to their tips. Raise the crown above the host surface and let the two sloping sides return to that surface with a definite foot. Model the existing ornaments, rims, recesses and fine repeated components consistently across the whole subject. For architectural relief, cut through every genuine void in the tracery, with a solid beveled bar separating adjacent openings. Keep regular rails and moldings straight and preserve the front-to-back space between them. Retain any small carved form in the surface behind them. Repeat on each decorated edge. Use broad smooth periwinkle fields, bright cyan/green faces to the left and above each ridge and strong pink/magenta faces to the right. Keep those changes inside the stroke. Normals only. Preserve the design, silhouette, pose, framing and white background. No writing added. Strip the original finish from smooth unornamented plates. Opaque windows and glass are clean facets, with no original reflection or image behind them.",
+    "",
+    0,
+    0,
+    1024,
+    40,
+    0,
+    "fixed",
+    1.0,
+    "linear",
+    1.0,
+    "qwen21_mlx/edit"
+   ]
+  },
+  {
+   "id": 3,
+   "type": "Note",
+   "pos": [
+    80,
+    330
+   ],
+   "size": [
+    360,
+    200
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Qwen-Image 2.1 MLX edit (needs mflux >= 0.24).\n\nLoadImage feeds the first reference input (images.image0); more images can be connected to image1... The prompt turns the image into a surface normal map (the conditioning Direct3D-V3 prefers). Change the prompt for any other edit.\n\nstrength 1.0 = full re-generation, lower keeps more of the reference. The node saves its own output, so no Save/Preview node is needed."
+   ]
+  },
+  {
+   "id": 4,
+   "type": "LoadImage",
+   "pos": [
+    80,
+    560
+   ],
+   "size": [
+    320,
+    320
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      2
+     ]
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "QWEN21_PIPELINE"
+  ],
+  [
+   2,
+   4,
+   0,
+   2,
+   3,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}

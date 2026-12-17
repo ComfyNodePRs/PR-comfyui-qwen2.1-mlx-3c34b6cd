@@ -53,6 +53,10 @@ node, both v3 `io.ComfyNode`s.
 images to `Qwen21Generate`'s `image0…` inputs to turn it into an edit workflow.
 The generate node saves its own output, so no Save/Preview node is needed.
 
+[`examples/qwen21_mlx_edit.json`](examples/qwen21_mlx_edit.json) — `LoadImage` → `Qwen21Generate`'s
+`image0` with a prompt that turns the image into a surface normal map (the conditioning image
+Direct3D-V3 prefers). Swap the prompt for any other edit.
+
 ## License
 
 The model is released under the Qwen research license (see the model card).
