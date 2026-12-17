@@ -3,6 +3,8 @@ name = "comfyui-qwen2-1-mlx"
 description = "ComfyUI nodes for running Qwen-Image 2.1 (text-to-image and multi-reference editing) natively on Apple Silicon via MLX (mflux)."
 version = "0.1.0"
 license = { file = "LICENSE" }
+readme = "README.md"
+authors = [{ name = "Valerio Santinelli" }]
 requires-python = ">=3.10"
 dependencies = [
     "mlx>=0.32.0",
@@ -13,6 +15,10 @@ classifiers = [
     "Operating System :: MacOS",
     "Environment :: GPU",
 ]
+
+[project.urls]
+Repository = "https://github.com/tanis2000/comfyui-qwen2.1-mlx"
+Issues = "https://github.com/tanis2000/comfyui-qwen2.1-mlx/issues"
 
 [tool.comfy]
 PublisherId = "tanis2000"
