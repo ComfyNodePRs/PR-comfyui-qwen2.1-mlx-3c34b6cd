@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-qwen2-1-mlx"
+description = "ComfyUI nodes for running Qwen-Image 2.1 (text-to-image and multi-reference editing) natively on Apple Silicon via MLX (mflux)."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.32.0",
+    "mflux>=0.24.0",
+    "huggingface_hub",
+]
+classifiers = [
+    "Operating System :: MacOS",
+    "Environment :: GPU",
+]
+
+[tool.comfy]
+PublisherId = "tanis2000"
+DisplayName = "Qwen-Image 2.1 MLX (Apple Silicon)"
